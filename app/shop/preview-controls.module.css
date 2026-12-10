@@ -6,6 +6,53 @@
 
 .surface:active { cursor: grabbing; }
 
+.placeholder {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(12px, 3vw, 22px);
+  padding: 14px;
+  color: var(--accent);
+  text-align: center;
+  pointer-events: none;
+}
+
+.placeholder p { font-size: .85rem; font-weight: 700; }
+
+.material {
+  position: relative;
+  width: clamp(46px, 12vw, 84px);
+  aspect-ratio: 1;
+  margin: 8px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 23%, #ffffffda, transparent 37%),
+    radial-gradient(circle at 34% 30%, var(--skin-color) 20%, color-mix(in srgb, var(--skin-color) 65%, #251922) 62%, #26191f 90%);
+  box-shadow: inset -3px -4px 12px #160e16bd, 0 7px 25px #21121c6b;
+}
+
+.material::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid #ffffff36;
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .placeholder[data-status="loading"] .material::after {
+    border-block-start-color: var(--white);
+    animation: preview-orbit 1.35s linear infinite;
+  }
+}
+
+@keyframes preview-orbit {
+  to { transform: rotate(1turn); }
+}
+
 .buttons {
   display: flex;
   justify-content: center;

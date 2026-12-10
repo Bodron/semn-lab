@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { skinFallbackFilters, skins, type SkinId } from "../shop/skins";
 import type { mountRaceHand } from "./hand";
 import styles from "./skin-preview.module.css";
@@ -17,16 +17,19 @@ const skinMotions = {
   prism: ["W", "L"],
 } as const satisfies Record<SkinId, readonly [string, ...string[]]>;
 
-export function SkinPreview({ skin, sign = "B", animation, className }: {
+type PlaceholderStatus = "loading" | "unavailable";
+
+export function SkinPreview({ skin, sign = "B", animation, className, placeholder }: {
   skin: SkinId; sign?: "A" | "B" | "V" | "L"; animation?: "skin" | "result"; className?: string;
+  placeholder?: (status: PlaceholderStatus) => ReactNode;
 }) {
   const viewport = useRef<HTMLDivElement>(null);
-  const [rendered, setRendered] = useState(false);
+  const [status, setStatus] = useState<PlaceholderStatus | "ready">("loading");
 
   useEffect(() => {
     const container = viewport.current;
     if (!container) return;
-    setRendered(false);
+    setStatus("loading");
     const controller = new AbortController();
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let scene: Awaited<ReturnType<typeof mountRaceHand>>;
@@ -39,13 +42,18 @@ export function SkinPreview({ skin, sign = "B", animation, className }: {
     motion.addEventListener("change", settle);
     void import("./hand").then(async ({ mountRaceHand, handPoseBlendMs, handSignStrokeMs }) => {
       if (controller.signal.aborted) return;
-      const mounted = await mountRaceHand(container, controller.signal, setRendered, skin);
+      const mounted = await mountRaceHand(container, controller.signal, (visible) => {
+        if (!controller.signal.aborted) setStatus(visible ? "ready" : "unavailable");
+      }, skin);
       if (controller.signal.aborted) {
         mounted?.dispose();
         return;
       }
       scene = mounted;
-      if (!mounted) return;
+      if (!mounted) {
+        setStatus("unavailable");
+        return;
+      }
       if (!animation || motion.matches) {
         settle();
         return;
@@ -66,7 +74,7 @@ export function SkinPreview({ skin, sign = "B", animation, className }: {
 
       poseTimer = window.setTimeout(() => playNext(0), 150);
     }).catch(() => {
-      if (!controller.signal.aborted) setRendered(false);
+      if (!controller.signal.aborted) setStatus("unavailable");
     });
 
     return () => {
@@ -78,9 +86,9 @@ export function SkinPreview({ skin, sign = "B", animation, className }: {
   }, [animation, sign, skin]);
 
   return <div className={className ? `${styles.preview} ${className}` : styles.preview}
-    data-skin={skin} data-rendered={rendered} role="img" aria-label={skins[skin].name}>
-    {!rendered && <img className={styles.fallback} src={`/asl/${sign}.svg`} alt=""
-      style={{ filter: skinFallbackFilters[skin] ?? "invert(1)" }} />}
+    data-skin={skin} data-rendered={status === "ready"} role={placeholder ? "group" : "img"} aria-label={skins[skin].name}>
+    {status !== "ready" && (placeholder ? placeholder(status) : <img className={styles.fallback}
+      src={`/asl/${sign}.svg`} alt="" style={{ filter: skinFallbackFilters[skin] ?? "invert(1)" }} />)}
     <div className={styles.viewport} ref={viewport} aria-hidden="true" />
   </div>;
 }

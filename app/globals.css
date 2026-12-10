@@ -258,13 +258,13 @@ svg { flex-shrink: 0; vertical-align: middle; }
 }
 .race-players { position: absolute; inset: 0; width: min(750px, calc(100% - 26px)); margin-inline: auto; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
 .race-avatar { display: grid; justify-items: center; gap: 6px; margin: 0; min-width: 0; width: 28%; text-align: center; }
-.race-avatar img { display: block; width: min(100%, clamp(70px, 18dvh, 164px)); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 6px 22px #1d1d1f65; }
+.race-avatar [data-profile-avatar] { width: min(100%, clamp(70px, 18dvh, 164px)); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 6px 22px #1d1d1f65; }
 .race-avatar figcaption { display: grid; gap: 2px; line-height: 1.18; }
 .race-avatar strong { font-size: clamp(.72rem, 2.6vw, 1.22rem); }
 .race-avatar strong, .sign-race-progress label { overflow-wrap: anywhere; }
 .sign-race-board { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(8px, 2vw, 20px); min-width: 0; }
 .sign-race-lane { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.sign-race-lane img { flex: none; width: clamp(48px, 5vw, 64px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.sign-race-lane [data-profile-avatar] { flex: none; width: clamp(48px, 5vw, 64px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .sign-race-progress { flex: 1; min-width: 0; display: grid; gap: 6px; }
 .sign-race-progress label { color: var(--white); font-size: clamp(.85rem, 1.7vw, 1rem); font-weight: 800; }
 .sign-race-opponent { flex-direction: row-reverse; text-align: end; }
@@ -279,7 +279,7 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .race-opponent-model canvas { display: block; width: 100%; height: 100%; }
 .race-opponent-sign { max-width: 50%; height: 70%; object-fit: contain; filter: invert(1); }
 .race-opponent-name { position: absolute; inset: auto auto 10px 10px; display: flex; align-items: center; gap: 7px; padding: 4px 9px 4px 4px; border-radius: 24px; background: #1d1d1fe6; font-size: .76rem; }
-.race-opponent-name img { border-radius: 50%; object-fit: cover; }
+.race-opponent-name [data-profile-avatar] { border-radius: 50%; object-fit: cover; }
 .sign-race-result { display: grid; justify-items: center; gap: 8px; padding: 6px; }
 .sign-race-result p { font-weight: 800; }
 
@@ -412,7 +412,7 @@ svg { flex-shrink: 0; vertical-align: middle; }
   .viewport-workspace .lesson-grid { min-height: 132px; }
   .sign-race-workspace { padding-block: 5px max(6px, env(safe-area-inset-bottom)); }
   :is(.quiz-controls, .sign-race-header):has(.sentence-sequence) { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
-  .race-avatar img { width: min(100%, clamp(60px, 16dvh, 108px)); }
+  .race-avatar [data-profile-avatar] { width: min(100%, clamp(60px, 16dvh, 108px)); }
   .quiz-controls:has(.sentence-sequence) .quiz-mode-options { flex-direction: column; }
   :is(.quiz-controls, .sign-race-header) .sentence-sequence { gap: 4px; padding: 7px; }
   :is(.quiz-controls, .sign-race-header) .sentence-sequence h1 { font-size: 1.1rem; }
@@ -454,13 +454,26 @@ svg { flex-shrink: 0; vertical-align: middle; }
   .race-viewport[data-intro="true"] { grid-template-rows: auto 1fr; }
   .race-viewport[data-intro="true"] > .site-header { position: relative; inset: auto; }
   .sign-race-intro-layer { min-height: 0; padding-top: 8px; }
-  .race-intro-art { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
-  .race-players { position: static; width: min(100%, 300px); justify-content: center; gap: 16px; }
-  .race-avatar { width: 40%; }
-  .race-avatar img { width: min(100%, 80px); }
+  .race-intro-art { display: grid; grid-template-rows: minmax(0, 1fr); }
+  .race-intro-art:has(> .race-players) {
+    --matchup-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: var(--matchup-columns);
+  }
+  .race-intro-art:has(> .race-players) > .hero-hand { grid-area: 1 / 2; }
+  .race-players {
+    position: static;
+    grid-area: 1 / 1 / 2 / -1;
+    display: grid;
+    grid-template-columns: var(--matchup-columns);
+    justify-items: center;
+    width: 100%;
+  }
+  .race-avatar { width: 100%; }
+  .race-avatar:last-child { grid-column: 3; }
+  .race-avatar [data-profile-avatar] { width: min(85%, clamp(54px, 17vw, 88px)); }
   .sign-race-workspace[data-covered="true"] { overflow: clip; }
   .sign-race-lane { gap: 6px; }
-  .sign-race-lane img { width: clamp(32px, 9vw, 44px); }
+  .sign-race-lane [data-profile-avatar] { width: clamp(32px, 9vw, 44px); }
   .sign-race-progress { gap: 3px; }
   .sign-race-progress label { font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sign-race-header .sentence-sequence { gap: 5px; padding: 5px 0; }
@@ -490,7 +503,16 @@ svg { flex-shrink: 0; vertical-align: middle; }
     overflow-wrap: anywhere;
     font-size: .68rem;
   }
-  .race-opponent-name img { flex: none; width: 22px; height: 22px; }
+  .race-opponent-name [data-profile-avatar] { flex: none; width: 22px; height: 22px; }
+}
+@media (max-width: 750px) and (orientation: portrait) {
+  .race-intro-art:has(> .race-players) > .hero-hand { overflow: clip; }
+  .race-intro-art:has(> .race-players) .hero-hand-viewport canvas { transform: scale(1.4); }
+  .race-intro-art:has(> .race-players) .hero-sign-fallback { width: 70%; }
+  .sign-race-workspace[data-live="true"] .lesson-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
 }
 @media (max-width: 600px) and (orientation: portrait) {
   .sign-race-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }

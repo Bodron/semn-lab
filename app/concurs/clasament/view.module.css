@@ -35,7 +35,7 @@
 .layout :is(th, td):nth-child(2) { width: 100%; text-align: start; overflow-wrap: anywhere; }
 .layout th[scope="col"] { color: var(--accent); }
 .player { display: flex; align-items: center; gap: 8px; }
-.player img { flex: none; width: clamp(25px, 7vw, 34px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.player [data-profile-avatar] { flex: none; width: clamp(25px, 7vw, 34px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
 .you { color: var(--accent); font-weight: 600; }
 .textAction {
   display: inline-flex; align-items: center; padding: 6px 10px; border: 0;

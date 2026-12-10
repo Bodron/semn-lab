@@ -1,7 +1,6 @@
 export const nameMinLength = 2;
 export const nameMaxLength = 32;
 export const matchEndpoint = "/api/concurs/meci";
-export const playerPortrait = "/concurs/mara.jpg";
 export const coinsPerWin = 10;
 
 export type CompetitionCourse = { id: string; text: string };

@@ -98,7 +98,7 @@ function MatchPlayers({ playerName, avatarId, rival }: { playerName: string; ava
   const { t } = useLocale();
   return <section className="race-players" aria-label={t("race.players")}>
     <figure className="race-avatar" aria-label={t("race.you")}>
-      <PlayerAvatar avatarId={avatarId} size={480} />
+      <PlayerAvatar name={playerName} avatarId={avatarId} size={480} />
       <figcaption><strong>{playerName}</strong></figcaption>
     </figure>
     <figure className="race-avatar" aria-label={t("race.opponent")}>
@@ -109,5 +109,7 @@ function MatchPlayers({ playerName, avatarId, rival }: { playerName: string; ava
 }
 
 export function preloadAvatars(avatarId?: string) {
-  [playerAvatarSource(avatarId), botOpponent.portrait].forEach((portrait) => { new window.Image().src = portrait; });
+  for (const portrait of [playerAvatarSource(avatarId), botOpponent.portrait]) {
+    if (portrait) new window.Image().src = portrait;
+  }
 }

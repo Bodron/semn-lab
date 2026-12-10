@@ -10,7 +10,7 @@
 .layout h2 { font-size: 1.18rem; }
 .layout p { color: var(--accent); line-height: 1.5; }
 .avatar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 22px; }
-.avatar img {
+.avatar [data-profile-avatar] {
   flex: none; width: clamp(80px, 18vw, 112px); height: auto; aspect-ratio: 1;
   border-radius: 50%; object-fit: cover; background: var(--burgundy);
 }

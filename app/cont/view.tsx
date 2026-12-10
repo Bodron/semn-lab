@@ -33,7 +33,7 @@ export function AccountPage({ profile, results, coinBalance, storageAvailable }:
     <RaceHeader ready signedIn={Boolean(profile)} page="account" />
     {profile ? <main className={styles.layout}>
       <header className={styles.heading}><h1>{t("account.title")}</h1></header>
-      <AvatarEditor avatarId={profile.avatarId} storageAvailable={storageAvailable} />
+      <AvatarEditor name={profile.displayName} avatarId={profile.avatarId} storageAvailable={storageAvailable} />
       <section className={styles.details} aria-labelledby="account-details-title">
         <h2 id="account-details-title">{t("account.details")}</h2>
         <dl>
@@ -74,7 +74,7 @@ export function AccountPage({ profile, results, coinBalance, storageAvailable }:
   </div>;
 }
 
-function AvatarEditor({ avatarId, storageAvailable }: { avatarId?: string; storageAvailable: boolean }) {
+function AvatarEditor({ name, avatarId, storageAvailable }: { name?: string; avatarId?: string; storageAvailable: boolean }) {
   const { t } = useLocale();
   const router = useRouter();
   const picker = useRef<HTMLInputElement>(null);
@@ -146,7 +146,7 @@ function AvatarEditor({ avatarId, storageAvailable }: { avatarId?: string; stora
   }
 
   return <section className={styles.avatar} aria-labelledby="account-avatar-title" aria-busy={pending}>
-    <PlayerAvatar avatarId={current} preview={preview} size={112} alt={t("account.avatar")} />
+    <PlayerAvatar name={name} avatarId={current} preview={preview} size={112} alt={t("account.avatar")} />
     <div className={styles.avatarSettings}>
       <h2 id="account-avatar-title">{t("account.avatar")}</h2>
       <p>{t("account.avatarPublic")}</p>

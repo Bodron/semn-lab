@@ -103,7 +103,11 @@ export function Shop({ initialState, signedIn }: { initialState: ShopState | nul
             onLostPointerCapture={(event) => {
               if (swipe.current?.pointerId === event.pointerId) swipe.current = undefined;
             }} onDragStart={(event) => event.preventDefault()}>
-            <SkinPreview skin={selected} animation={animatePreview ? "skin" : undefined} className={styles.hand} />
+            <SkinPreview skin={selected} animation={animatePreview ? "skin" : undefined} className={styles.hand}
+              placeholder={(status) => <div className={previewStyles.placeholder} data-status={status}>
+                <span className={previewStyles.material} aria-hidden="true" />
+                <p role="status">{t(status === "loading" ? "shop.previewLoading" : "shop.previewUnavailable")}</p>
+              </div>} />
           </div>
           <div className={previewStyles.buttons}>
             <button type="button" className={`hero-action hero-action-primary ${previewStyles.arrow}`}

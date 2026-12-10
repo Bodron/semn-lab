@@ -358,7 +358,7 @@ export default function Race({ name, avatarId, skin }: { name: string; avatarId?
             <div className="sign-race-board">
               <div className="sign-race-lane">
                 <div className={skinStyles.player}>
-                  <PlayerAvatar avatarId={avatarId} size={64} />
+                  <PlayerAvatar name={name} avatarId={avatarId} size={64} />
                   {started && skin !== "graphite" && <SkinPreview skin={skin} className={skinStyles.equipped} />}
                 </div>
                 <div className="sign-race-progress">

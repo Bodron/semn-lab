@@ -61,7 +61,7 @@ export function Leaderboard({ board, query, page, signedIn }: {
               <td>{number.format(rank)}</td>
               <th scope="row">
                 <div className={styles.player}>
-                  <PlayerAvatar avatarId={avatarId} size={34} />
+                  <PlayerAvatar name={name} avatarId={avatarId} size={34} />
                   <span>{name}{isYou && <span className={styles.you}> · {t("race.you")}</span>}</span>
                 </div>
               </th>
