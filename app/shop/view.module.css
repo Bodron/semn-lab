@@ -10,7 +10,7 @@
 .heading h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); letter-spacing: -.06em; line-height: 1.05; }
 .balance { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding-block: 7px; font-size: .9rem; }
 .balance svg, .balance strong { color: #ffd58a; }
-.balance:hover span { text-decoration: underline; text-underline-offset: .25em; }
+.balance:hover strong { text-decoration: underline; text-underline-offset: .25em; }
 .display { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, .75fr); gap: clamp(18px, 4vw, 50px); align-items: start; }
 .stage {
   aspect-ratio: 1.12;
@@ -21,7 +21,6 @@
 }
 .hand { min-height: 0; }
 .catalog { display: grid; gap: 12px; }
-.catalog h2 { font-size: 1.15rem; }
 .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .option {
   width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center;

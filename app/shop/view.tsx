@@ -91,7 +91,7 @@ export function Shop({ initialState, signedIn }: { initialState: ShopState | nul
         <h1>{t("shop.title")}</h1>
         {state && <Link className={styles.balance} href="/cont">
           <Coins size={22} aria-hidden="true" />
-          <span>{t("coins.balance")}</span>
+          <span className={previewStyles.announcement}>{t("coins.balance")}</span>
           <strong>{t("coins.amount", { amount: number.format(state.balance) })}</strong>
         </Link>}
       </header>
@@ -103,10 +103,12 @@ export function Shop({ initialState, signedIn }: { initialState: ShopState | nul
             onLostPointerCapture={(event) => {
               if (swipe.current?.pointerId === event.pointerId) swipe.current = undefined;
             }} onDragStart={(event) => event.preventDefault()}>
-            <SkinPreview skin={selected} animation={animatePreview ? "skin" : undefined} className={styles.hand}
+            <SkinPreview key={selected} skin={selected} animation={animatePreview ? "skin" : undefined} className={styles.hand}
               placeholder={(status) => <div className={previewStyles.placeholder} data-status={status}>
                 <span className={previewStyles.material} aria-hidden="true" />
-                <p role="status">{t(status === "loading" ? "shop.previewLoading" : "shop.previewUnavailable")}</p>
+                <p role="status" className={status === "loading" ? previewStyles.announcement : undefined}>
+                  {t(status === "loading" ? "shop.previewLoading" : "shop.previewUnavailable")}
+                </p>
               </div>} />
           </div>
           <div className={previewStyles.buttons}>
@@ -121,8 +123,7 @@ export function Shop({ initialState, signedIn }: { initialState: ShopState | nul
           </div>
           <span className={previewStyles.announcement} aria-live="polite">{product.name}</span>
         </div>
-        <section className={styles.catalog} aria-labelledby="shop-catalog-title">
-          <h2 id="shop-catalog-title">{t("shop.skins")}</h2>
+        <section className={styles.catalog} aria-label={t("shop.skins")}>
           <div className={styles.options}>
             {skinIds.map((id) => {
               const { color, name, price } = skins[id];
