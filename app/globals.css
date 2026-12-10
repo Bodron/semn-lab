@@ -482,18 +482,6 @@ svg { flex-shrink: 0; vertical-align: middle; }
   .sign-race-header .sentence-word { gap: 2px; }
   .sign-race-header .sentence-slot { width: clamp(12px, 3.6vw, 17px); }
   .sign-race-header :is(.sentence-slot, .sentence-slot-punctuation) { min-height: 1.3em; font-size: .85rem; }
-  .sign-race-workspace[data-live="true"] .lesson-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 8px;
-  }
-  .sign-race-workspace[data-live="true"] .practice-media {
-    aspect-ratio: auto;
-    min-height: 0;
-    height: clamp(128px, 31svh, 255px);
-    border-radius: 14px;
-  }
-  .sign-race-workspace[data-live="true"] .camera-feed :is(video, canvas) { object-fit: contain; }
-  .sign-race-workspace[data-live="true"] .viewfinder-live { background: color-mix(in srgb, var(--burgundy) 72%, var(--dark)); }
   .viewfinder > .stop-camera { width: 44px; height: 44px; right: 6px; bottom: 6px; }
   .workspace :is(.camera-button, .quiz-solution-button) { min-height: 44px; }
   .race-opponent-name {
@@ -509,10 +497,25 @@ svg { flex-shrink: 0; vertical-align: middle; }
   .race-intro-art:has(> .race-players) > .hero-hand { overflow: clip; }
   .race-intro-art:has(> .race-players) .hero-hand-viewport canvas { transform: scale(1.4); }
   .race-intro-art:has(> .race-players) .hero-sign-fallback { width: 70%; }
+
+  .lesson-grid .practice-media { aspect-ratio: 4 / 3; min-height: 0; }
+  .lesson-grid .viewfinder { background: color-mix(in srgb, var(--burgundy) 77%, var(--dark)); }
+  .lesson-grid .camera-feed :is(video, canvas) { object-fit: contain; }
+}
+@media (max-width: 750px) and (orientation: landscape),
+       (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
   .sign-race-workspace[data-live="true"] .lesson-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 8px;
   }
+  .sign-race-workspace[data-live="true"] .practice-media {
+    aspect-ratio: auto;
+    min-height: 0;
+    height: clamp(128px, 31svh, 255px);
+    border-radius: 14px;
+  }
+  .sign-race-workspace[data-live="true"] .camera-feed :is(video, canvas) { object-fit: contain; }
+  .sign-race-workspace[data-live="true"] .viewfinder-live { background: color-mix(in srgb, var(--burgundy) 72%, var(--dark)); }
 }
 @media (max-width: 600px) and (orientation: portrait) {
   .sign-race-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
