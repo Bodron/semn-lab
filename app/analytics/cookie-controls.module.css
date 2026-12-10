@@ -1,0 +1,33 @@
+.footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 8px 14px max(8px, env(safe-area-inset-bottom));
+  background: var(--dark);
+  color: var(--accent);
+  font-size: .82rem;
+}
+.footer :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; }
+.footer button { border: 0; padding: 0; color: inherit; background: transparent; }
+.footer :is(a, button):hover { text-decoration: underline; text-underline-offset: .25em; }
+.panel {
+  position: fixed;
+  z-index: 20;
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  width: min(390px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 16px;
+}
+.panel h2 { font-size: 1.1rem; }
+.panel :is(p, a) { color: var(--accent); font-size: .85rem; line-height: 1.5; }
+.panel a { text-decoration: underline; text-underline-offset: .2em; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions button { min-height: 44px; }
+@media (max-width: 500px) {
+  .footer { gap: 2px 12px; }
+}

@@ -1,0 +1,48 @@
+.layout {
+  display: grid;
+  align-content: start;
+  gap: clamp(20px, 3vw, 30px);
+  width: min(760px, calc(100% - 28px));
+  margin-inline: auto;
+  padding-block: 12px 36px;
+}
+.title h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); letter-spacing: -.06em; line-height: 1.06; }
+.title p { margin-top: 6px; }
+.layout p { color: var(--accent); line-height: 1.45; }
+.personal, .results { display: grid; gap: 12px; }
+.personal h2 { font-size: 1.14rem; }
+.personal dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 0; }
+.personal dt { color: var(--accent); font-size: clamp(.71rem, 2.5vw, .9rem); overflow-wrap: anywhere; }
+.personal dd { margin: 2px 0 0; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.search { display: grid; gap: 6px; }
+.search label { font-size: .9rem; font-weight: 700; }
+.search > div { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+.search input {
+  flex: 1 1 130px;
+  width: 0;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #ffffff50;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.layout table { width: 100%; border-collapse: collapse; font-size: clamp(.77rem, 2.7vw, .93rem); font-variant-numeric: tabular-nums; }
+.layout :is(th, td) { padding: 10px clamp(4px, 1.5vw, 12px); border-bottom: 1px solid var(--line); text-align: end; }
+.layout :is(th, td):nth-child(2) { width: 100%; text-align: start; overflow-wrap: anywhere; }
+.layout th[scope="col"] { color: var(--accent); }
+.player { display: flex; align-items: center; gap: 8px; }
+.player img { flex: none; width: clamp(25px, 7vw, 34px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.you { color: var(--accent); font-weight: 600; }
+.textAction {
+  display: inline-flex; align-items: center; padding: 6px 10px; border: 0;
+  background: transparent; color: var(--ink); font-size: .86rem; font-weight: 700;
+}
+.textAction:hover {
+  text-decoration: underline; text-underline-offset: .25em;
+}
+.layout abbr { text-decoration: none; }
+.pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font-size: .85rem; }

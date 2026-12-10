@@ -1,0 +1,10 @@
+.player { position: relative; flex: none; display: flex; }
+.player .equipped {
+  position: absolute;
+  inset: auto -6px -4px auto;
+  width: clamp(29px, 6vw, 42px);
+  aspect-ratio: 1;
+  background: #312025;
+  border: 2px solid var(--burgundy);
+  border-radius: 50%;
+}

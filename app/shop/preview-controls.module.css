@@ -1,0 +1,31 @@
+.surface {
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.surface:active { cursor: grabbing; }
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.buttons .arrow {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+}
+
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
